@@ -1,0 +1,132 @@
+﻿@model Projo.Models.Sector
+
+@{
+    ViewData["Title"] = "Sector Details";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-xxl-6">
+            <!-- Sector Details Card -->
+            <div class="card shadow-lg border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-info text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                            <i class="fas fa-eye fa-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="h3 mb-1"><i class="fas fa-industry me-2"></i>Sector Details</h2>
+                            <p class="mb-0 opacity-75">Complete information about this sector</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <!-- Sector Information -->
+                            <div class="card border-info border-opacity-25 mb-4">
+                                <div class="card-header bg-info bg-opacity-10 border-info">
+                                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Sector Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="bg-info bg-opacity-10 text-info rounded-circle p-3 me-3">
+                                                <i class="fas fa-tag fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-muted mb-0">Sector Name</h6>
+                                                <h5 class="fw-bold mb-0">@Model.SectorName</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="bg-@(Model.IsActive ? "success" : "danger") bg-opacity-10 text-@(Model.IsActive ? "success" : "danger") rounded-circle p-3 me-3">
+                                                <i class="fas fa-toggle-@(Model.IsActive ? "on" : "off") fa-lg"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="text-muted mb-0">Status</h6>
+                                                <h5 class="fw-bold mb-0">
+                                                    @if (Model.IsActive)
+                                                    {
+                                                        <span class="badge bg-success rounded-pill fs-6 px-3 py-2">
+                                                            <i class="fas fa-check-circle me-1"></i>Active
+                                                        </span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger rounded-pill fs-6 px-3 py-2">
+                                                            <i class="fas fa-times-circle me-1"></i>Inactive
+                                                        </span>
+                                                    }
+                                                </h5>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg uniform-btn">
+                            <i class="fas fa-arrow-left me-2"></i>Back
+                        </a>
+                        <div class="d-flex gap-3">
+                            <a asp-action="Edit" asp-route-id="@Model.SectorId" class="btn btn-warning btn-lg uniform-btn">
+                                <i class="fas fa-edit me-2"></i>Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.SectorId" class="btn btn-danger btn-lg uniform-btn">
+                                <i class="fas fa-trash-alt me-2"></i>Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Card -->
+            <div class="card shadow-sm border-success mt-4">
+                <div class="card-header bg-success bg-opacity-10 border-success">
+                    <h5 class="mb-0"><i class="fas fa-chart-bar me-2 text-success"></i>Sector Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Total Projects</h6>
+                                    <h4 class="mb-0">0</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-2 me-3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Created On</h6>
+                                    <h4 class="mb-0">@DateTime.Now.ToString("MMM dd, yyyy")</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+}

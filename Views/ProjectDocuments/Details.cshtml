@@ -1,0 +1,27 @@
+﻿@model Projo.Models.ProjectDocument
+
+@{
+    ViewData["Title"] = "Document Details";
+}
+
+<h2>Document Details</h2>
+
+<div class="card p-3">
+    <p><strong>Project:</strong> @Model.Project?.ProjectName</p>
+    <p><strong>Title:</strong> @Model.Title</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Document Type:</strong> @Model.DocumentType</p>
+    <p><strong>Uploaded By:</strong> @Model.UploadedBy</p>
+    <p><strong>Upload Date:</strong> @Model.UploadDate.ToShortDateString()</p>
+    <p><strong>Public:</strong> @(Model.IsPublic ? "Yes" : "No")</p>
+    <p><strong>File Size:</strong> @(Model.FileSize / 1024) KB</p>
+    @if (!string.IsNullOrEmpty(Model.FilePath))
+    {
+        <p><strong>Download File:</strong> <a asp-action="Download" asp-route-id="@Model.DocumentId" class="btn btn-success btn-sm">Download</a></p>
+    }
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.DocumentId" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</p>

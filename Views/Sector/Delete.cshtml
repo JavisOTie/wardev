@@ -1,0 +1,35 @@
+﻿@model Projo.Models.Sector
+
+@{
+    ViewData["Title"] = "Delete Sector";
+}
+
+<h2>Delete Sector</h2>
+
+<h4 class="text-danger">Are you sure you want to delete this sector?</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Sector Name</th>
+        <td>@Model.SectorName</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>
+            @if (Model.IsActive)
+            {
+                <span class="badge bg-success">Active</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Inactive</span>
+            }
+        </td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="SectorId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

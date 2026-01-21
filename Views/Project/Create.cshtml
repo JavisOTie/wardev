@@ -1,0 +1,430 @@
+﻿@model Projo.Models.Project
+
+@{
+    ViewData["Title"] = "Create Project";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-xxl-8">
+            <!-- Create Project Card -->
+            <div class="card shadow-lg border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-success text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                            <i class="fas fa-plus-circle fa-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="h3 mb-1"><i class="fas fa-project-diagram me-2"></i>Create New Project</h2>
+                            <p class="mb-0 opacity-75">Add a new project to the system</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-5">
+                    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                        <!-- Basic Information Section -->
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-4 border-bottom pb-3">
+                                <i class="fas fa-info-circle me-2"></i>Basic Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="ProjectName" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-signature me-2 text-success"></i>Project Name
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-tag text-success"></i>
+                                            </span>
+                                            <input asp-for="ProjectName" class="form-control form-control-lg uniform-input"
+                                                   placeholder="Enter project name" />
+                                        </div>
+                                        <span asp-validation-for="ProjectName" class="text-danger fw-semibold mt-2 d-block">
+                                            <i class="fas fa-exclamation-circle me-1"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="FinancialYear" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-calendar-alt me-2 text-success"></i>Financial Year
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-calendar text-success"></i>
+                                            </span>
+                                            <input asp-for="FinancialYear" class="form-control form-control-lg uniform-input"
+                                                   placeholder="e.g., 2025/2026" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Information Section -->
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-4 border-bottom pb-3">
+                                <i class="fas fa-map-marker-alt me-2"></i>Location Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="CountyId" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-city me-2 text-success"></i>County
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-map-marked-alt text-success"></i>
+                                            </span>
+                                            <select asp-for="CountyId" asp-items="ViewBag.CountyId" class="form-control form-control-lg uniform-select select2" id="CountyId">
+                                                <option value="">-- Select County --</option>
+                                            </select>
+                                        </div>
+                                        <span asp-validation-for="CountyId" class="text-danger fw-semibold mt-2 d-block">
+                                            @* <i class="fas fa-exclamation-circle me-1"></i> *@
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="WardId" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-map-pin me-2 text-success"></i>Ward
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-map-signs text-success"></i>
+                                            </span>
+                                            <select asp-for="WardId" asp-items="ViewBag.WardId" class="form-control form-control-lg uniform-select select2" id="WardId">
+                                                <option value="">-- Select Ward --</option>
+                                            </select>
+                                        </div>
+                                        <span asp-validation-for="WardId" class="text-danger fw-semibold mt-2 d-block">
+                                            @* <i class="fas fa-exclamation-circle me-1"></i> *@
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="SectorId" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-industry me-2 text-success"></i>Sector
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-sitemap text-success"></i>
+                                            </span>
+                                            <select asp-for="SectorId" asp-items="ViewBag.SectorId" class="form-control form-control-lg uniform-select select2" id="SectorId">
+                                                <option value="">-- Select Sector --</option>
+                                            </select>
+                                        </div>
+                                        <span asp-validation-for="SectorId" class="text-danger fw-semibold mt-2 d-block">
+                                            @* <i class="fas fa-exclamation-circle me-1"></i> *@
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Financial Information Section -->
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-4 border-bottom pb-3">
+                                <i class="fas fa-money-bill-wave me-2"></i>Financial Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="ProjectCost" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-money-check-alt me-2 text-success"></i>Project Cost
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-dollar-sign text-success"></i>
+                                            </span>
+                                            <input asp-for="ProjectCost" class="form-control form-control-lg uniform-input"
+                                                   placeholder="Enter project cost" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="CostIncurred" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-coins me-2 text-success"></i>Cost Incurred
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-wallet text-success"></i>
+                                            </span>
+                                            <input asp-for="CostIncurred" class="form-control form-control-lg uniform-input"
+                                                   placeholder="Enter cost incurred" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="FundingSource" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-hand-holding-usd me-2 text-success"></i>Funding Source
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-university text-success"></i>
+                                            </span>
+                                            <input asp-for="FundingSource" class="form-control form-control-lg uniform-input"
+                                                   placeholder="Enter funding source" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Information Section -->
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-4 border-bottom pb-3">
+                                <i class="fas fa-calendar-check me-2"></i>Project Timeline
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="CommencementDate" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-play-circle me-2 text-success"></i>Commencement Date
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-calendar-plus text-success"></i>
+                                            </span>
+                                            <input asp-for="CommencementDate" type="date" class="form-control form-control-lg uniform-input" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="ExpectedCompletionDate" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-hourglass-half me-2 text-success"></i>Expected Completion
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-calendar-check text-success"></i>
+                                            </span>
+                                            <input asp-for="ExpectedCompletionDate" type="date" class="form-control form-control-lg uniform-input" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="mb-4">
+                                        <label asp-for="ActualCompletionDate" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-flag-checkered me-2 text-success"></i>Actual Completion
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-calendar-times text-success"></i>
+                                            </span>
+                                            <input asp-for="ActualCompletionDate" type="date" class="form-control form-control-lg uniform-input" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information Section -->
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-4 border-bottom pb-3">
+                                <i class="fas fa-clipboard-list me-2"></i>Additional Information
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="Status" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-tasks me-2 text-success"></i>Status
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                                <i class="fas fa-chart-line text-success"></i>
+                                            </span>
+                                            <input asp-for="Status" class="form-control form-control-lg uniform-input"
+                                                   placeholder="Enter project status" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="IsActive" class="form-label fw-semibold fs-5 d-block">
+                                            <i class="fas fa-toggle-on me-2 text-success"></i>Active Status
+                                        </label>
+                                        <div class="card border-success border-opacity-25">
+                                            <div class="card-body py-3">
+                                                <div class="form-check form-switch mb-0">
+                                                    <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                                           role="switch" id="isActiveSwitch" style="width: 3.5rem; height: 1.75rem;">
+                                                    <label class="form-check-label fw-semibold fs-5 ms-3" for="isActiveSwitch">
+                                                        Mark as Active
+                                                    </label>
+                                                    <div class="mt-2">
+                                                        <small class="text-muted">
+                                                            <i class="fas fa-lightbulb me-1"></i>
+                                                            Active projects will be visible in the system
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="mb-4">
+                                        <label asp-for="Remarks" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-sticky-note me-2 text-success"></i>Remarks
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-success bg-opacity-10 border-success align-items-start pt-3">
+                                                <i class="fas fa-comment-alt text-success"></i>
+                                            </span>
+                                            <textarea asp-for="Remarks" class="form-control form-control-lg uniform-textarea"
+                                                      placeholder="Enter any additional remarks or notes" rows="4"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg uniform-btn">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg uniform-btn">
+                                <i class="fas fa-save me-2"></i>Save Project
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Information Card -->
+            <div class="card shadow-sm border-info mt-4">
+                <div class="card-header bg-info bg-opacity-10 border-info">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2 text-info"></i>Project Creation Tips</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 text-info rounded-circle p-2 me-3">
+                                    <i class="fas fa-map"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Cascading Selection</h6>
+                                    <small class="text-muted">Select County to filter Wards, then Sectors</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Timeline Planning</h6>
+                                    <small class="text-muted">Set realistic commencement and completion dates</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-2 me-3">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Budget Accuracy</h6>
+                                    <small class="text-muted">Ensure financial data is accurate and up-to-date</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize Select2
+            $('.select2').select2({
+                placeholder: "Select option",
+                allowClear: true,
+                width: '100%'
+            });
+
+            // Cascading County -> Ward
+            $('#CountyId').change(function () {
+                var countyId = $(this).val();
+                $.getJSON('/Project/GetWardsByCounty/' + countyId, function (wards) {
+                    var $ward = $('#WardId');
+                    $ward.empty().append('<option value="">-- Select Ward --</option>');
+                    $.each(wards, function (i, ward) {
+                        $ward.append('<option value="' + ward.value + '">' + ward.text + '</option>');
+                    });
+                    $ward.trigger('change');
+                });
+            });
+
+            // Ward -> Sector (optional)
+            $('#WardId').change(function () {
+                var wardId = $(this).val();
+                $.getJSON('/Project/GetSectorsByWard/' + wardId, function (sectors) {
+                    var $sector = $('#SectorId');
+                    $sector.empty().append('<option value="">-- Select Sector --</option>');
+                    $.each(sectors, function (i, s) {
+                        $sector.append('<option value="' + s.value + '">' + s.text + '</option>');
+                    });
+                    $sector.trigger('change');
+                });
+            });
+
+            // Bootstrap form validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Auto-focus first input field
+            document.querySelector('input[type="text"]')?.focus();
+        });
+    </script>
+}

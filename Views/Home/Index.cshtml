@@ -1,0 +1,250 @@
+﻿@{
+    ViewData["Title"] = "Kenya Ward Project Tracker";
+
+    var projectStatusData = ((IEnumerable<dynamic>)ViewBag.ProjectStatusData).ToList();
+    var projectsByYear = ((IEnumerable<dynamic>)ViewBag.ProjectsByYear).ToList();
+    var projectsByMonth = ((IEnumerable<dynamic>)ViewBag.ProjectsByMonth ?? new List<dynamic>()).ToList();
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* Dashboard Header */
+    .dashboard-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 15px;
+        padding: 20px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+        .dashboard-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 2px;
+        }
+
+    /* KPI Cards */
+    .kpi-card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .kpi-card i {
+            font-size: 2.5rem;
+        }
+
+    /* Card headers with gradient */
+    .card-header-gradient {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        font-weight: 600;
+        font-size: 1.1rem;
+        text-align: center;
+        border-radius: 12px 12px 0 0;
+        padding: 0.75rem 1rem;
+    }
+
+    /* Table hover */
+    .table-hover tbody tr:hover {
+        background-color: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Chart Cards */
+    .chart-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+    }
+
+        .chart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+    /* Chart size - unified for all charts */
+    .chart-container {
+        height: 300px; /* same height for all charts */
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <img src="https://pbs.twimg.com/profile_images/1633792698548199426/8QtF7V0-_400x400.jpg" alt="Kenya Logo" />
+        <h1>Kenya Ward Project Tracker</h1>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3 mb-4">
+        @foreach (var kpi in new[] {
+                new { Title="Total Projects", Value=ViewBag.TotalProjects, Icon="bi-kanban-fill", Color="text-primary" },
+                new { Title="Completed Projects", Value=ViewBag.CompletedProjects, Icon="bi-check2-circle", Color="text-success" },
+                new { Title="Ongoing Projects", Value=ViewBag.OngoingProjects, Icon="bi-hourglass-split", Color="text-warning" },
+                new { Title="Active Projects", Value=ViewBag.ActiveProjects, Icon="bi-people-fill", Color="text-info" }
+                })
+        {
+            <div class="col-md-3">
+                <div class="card kpi-card shadow-sm border-0 text-center">
+                    <div class="card-body">
+                        <i class="bi @kpi.Icon @kpi.Color"></i>
+                        <h5 class="card-title mt-2">@kpi.Title</h5>
+                        <p class="fs-3">@kpi.Value</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="chart-card card border-0">
+                <div class="card-header-gradient">Project Status Distribution</div>
+                <div class="card-body">
+                    <canvas id="statusChart" class="chart-container"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="chart-card card border-0">
+                <div class="card-header-gradient">Projects by Financial Year</div>
+                <div class="card-body">
+                    <canvas id="yearChart" class="chart-container"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Progress Chart -->
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="chart-card card border-0">
+                <div class="card-header-gradient">Monthly Project Progress</div>
+                <div class="card-body">
+                    <canvas id="monthlyProgressChart" class="chart-container"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Active Projects Table -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header-gradient"><i class="bi bi-kanban-fill me-2"></i>Top Active Projects</div>
+        <div class="card-body table-responsive">
+            <table class="table table-hover text-center">
+                <thead class="table-light">
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Sector</th>
+                        <th>County</th>
+                        <th>Ward</th>
+                        <th>Status</th>
+                        <th>Cost</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var project in ViewBag.TopActiveProjects)
+                    {
+                        <tr>
+                            <td><strong>@project.ProjectName</strong></td>
+                            <td>@project.Sector?.SectorName ?? "N/A"</td>
+                            <td>@project.County?.CountyName ?? "N/A"</td>
+                            <td>@project.Ward?.WardName ?? "N/A"</td>
+                            <td>@project.Status</td>
+                            <td>@project.ProjectCost?.ToString("C") ?? "N/A"</td>
+                            <td>@(project.CommencementDate?.ToShortDateString() ?? "TBD")</td>
+                            <td>@(project.ExpectedCompletionDate?.ToShortDateString() ?? "TBD")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const projectStatusLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(projectStatusData.Select(x => x.Status)));
+        const projectStatusCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(projectStatusData.Select(x => x.Count)));
+
+        const projectsYearLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(projectsByYear.Select(x => x.Year)));
+        const projectsYearCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(projectsByYear.Select(x => x.Count)));
+
+        // Pie Chart
+        new Chart(document.getElementById('statusChart'), {
+            type: 'pie',
+            data: {
+                labels: projectStatusLabels,
+                datasets: [{
+                    data: projectStatusCounts,
+                    backgroundColor:[
+                        'rgba(40, 167, 69, 0.7)',
+                        'rgba(255, 193, 7, 0.7)',
+                        'rgba(220, 53, 69, 0.7)',
+                        'rgba(0, 123, 255, 0.7)'
+                    ]
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+
+        // Line Chart
+        new Chart(document.getElementById('yearChart'), {
+            type: 'line',
+            data: {
+                labels: projectsYearLabels,
+                datasets: [{
+                    label: 'Projects Count',
+                    data: projectsYearCounts,
+                    fill:true,
+                    backgroundColor:'rgba(0,123,255,0.2)',
+                    borderColor:'rgba(0,123,255,1)',
+                    tension:0.3
+                }]
+            },
+            options: { responsive: true }
+        });
+
+        // Monthly Progress Chart
+        const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+        const monthlyCounts = Array(12).fill(0);
+        const projectsByMonth = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(projectsByMonth));
+        projectsByMonth.forEach(p => {
+            if(p.Month >=1 && p.Month <= 12) monthlyCounts[p.Month - 1] = p.Count;
+        });
+
+        new Chart(document.getElementById('monthlyProgressChart'), {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Projects Completed',
+                    data: monthlyCounts,
+                    backgroundColor:'rgba(40, 167, 69, 0.7)',
+                    borderColor:'rgba(40, 167, 69, 1)',
+                    borderWidth:1
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: false } } }
+        });
+    </script>
+}

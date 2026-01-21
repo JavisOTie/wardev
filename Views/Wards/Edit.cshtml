@@ -1,0 +1,242 @@
+﻿@model Projo.Models.Ward
+
+@{
+    ViewData["Title"] = "Edit Ward";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-xxl-6">
+            <!-- Edit Ward Card -->
+            <div class="card shadow-lg border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-warning text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                            <i class="fas fa-edit fa-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="h3 mb-1"><i class="fas fa-map-signs me-2"></i>Edit Ward</h2>
+                            <p class="mb-0 opacity-75">Update ward information and settings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-5">
+                    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+                        <input type="hidden" asp-for="WardId" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label asp-for="WardName" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-signature me-2 text-warning"></i>Ward Name
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-warning bg-opacity-10 border-warning">
+                                            <i class="fas fa-map-pin text-warning"></i>
+                                        </span>
+                                        <input asp-for="WardName" class="form-control form-control-lg border-warning border-opacity-25"
+                                               placeholder="Enter ward name" />
+                                    </div>
+                                    <span asp-validation-for="WardName" class="text-danger fw-semibold mt-2 d-block">
+                                        <i class="fas fa-exclamation-circle me-1"></i>
+                                        <span asp-validation-for="WardName"></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label asp-for="WardCode" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-hashtag me-2 text-warning"></i>Ward Code
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-warning bg-opacity-10 border-warning">
+                                            <i class="fas fa-code text-warning"></i>
+                                        </span>
+                                        <input asp-for="WardCode" class="form-control form-control-lg border-warning border-opacity-25"
+                                               placeholder="Enter ward code" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label asp-for="CountyId" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-city me-2 text-warning"></i>County
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-warning bg-opacity-10 border-warning">
+                                            <i class="fas fa-map-marked-alt text-warning"></i>
+                                        </span>
+                                        <select asp-for="CountyId"
+                                                asp-items="ViewBag.CountyId"
+                                                class="form-control form-control-lg border-warning border-opacity-25 select2"
+                                                style="width: 100%;">
+                                            <option value="">-- Select County --</option>
+                                        </select>
+                                    </div>
+                                    <span asp-validation-for="CountyId" class="text-danger fw-semibold mt-2 d-block">
+                                        <i class="fas fa-exclamation-circle me-1"></i>
+                                        <span asp-validation-for="CountyId"></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label asp-for="Population" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-users me-2 text-warning"></i>Population
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-warning bg-opacity-10 border-warning">
+                                            <i class="fas fa-user-friends text-warning"></i>
+                                        </span>
+                                        <input asp-for="Population" class="form-control form-control-lg border-warning border-opacity-25"
+                                               placeholder="Enter population" type="number" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label asp-for="WardRepresentative" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-user-tie me-2 text-warning"></i>Ward Representative
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-warning bg-opacity-10 border-warning">
+                                            <i class="fas fa-id-card text-warning"></i>
+                                        </span>
+                                        <input asp-for="WardRepresentative" class="form-control form-control-lg border-warning border-opacity-25"
+                                               placeholder="Enter representative name" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold fs-5 d-block">
+                                        <i class="fas fa-toggle-on me-2 text-warning"></i>Status
+                                    </label>
+                                    <div class="card border-warning border-opacity-25 mt-2">
+                                        <div class="card-body">
+                                            <div class="form-check form-switch mb-0">
+                                                <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                                       role="switch" id="isActiveSwitch" style="width: 3.5rem; height: 1.75rem;">
+                                                <label class="form-check-label fw-semibold fs-5 ms-3" for="isActiveSwitch">
+                                                    Active Status
+                                                </label>
+                                                <div class="mt-2">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-lightbulb me-1"></i>
+                                                        Toggle to activate or deactivate this ward
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg uniform-btn">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <div class="d-flex gap-3">
+                                <button type="button" class="btn btn-outline-danger btn-lg uniform-btn" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="fas fa-trash-alt me-2"></i>Delete
+                                </button>
+                                <button type="submit" class="btn btn-warning btn-lg uniform-btn">
+                                    <i class="fas fa-save me-2"></i>Update Ward
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-danger">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="text-center mb-4">
+                                <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-4 d-inline-block mb-3">
+                                    <i class="fas fa-trash-alt fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Delete @Model.WardName?</h4>
+                                <p class="text-muted">
+                                    Are you sure you want to delete this ward? This action cannot be undone and will remove all associated data.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-center gap-3">
+                            <button type="button" class="btn btn-outline-secondary btn-lg uniform-btn" data-bs-dismiss="modal">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </button>
+                            <a asp-action="Delete" asp-route-id="@Model.WardId" class="btn btn-danger btn-lg uniform-btn">
+                                <i class="fas fa-trash-alt me-2"></i>Delete Ward
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Select2 -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize Select2
+            $('.select2').select2({
+                placeholder: "Select County",
+                allowClear: true,
+                theme: "bootstrap-5",
+                width: '100%'
+            });
+
+            // Bootstrap form validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Auto-focus first input field
+            document.querySelector('input[type="text"]')?.focus();
+        });
+    </script>
+}

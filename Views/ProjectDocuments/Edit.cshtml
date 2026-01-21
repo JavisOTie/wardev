@@ -1,0 +1,64 @@
+﻿@model Projo.Models.ProjectDocument
+
+@{
+    ViewData["Title"] = "Edit Document";
+}
+
+<h2>Edit Document</h2>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="DocumentId" />
+
+    <div class="mb-3">
+        <label asp-for="ProjectId"></label>
+        <select asp-for="ProjectId" asp-items="ViewBag.ProjectId" class="form-control select2">
+            <option value="">-- Select Project --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DocumentType"></label>
+        <input asp-for="DocumentType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Replace File</label>
+        <input type="file" name="file" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.FilePath))
+        {
+            <p>Current File: <a asp-action="Download" asp-route-id="@Model.DocumentId">@Model.OriginalFileName</a></p>
+        }
+        <span class="text-muted">Allowed: .pdf, .doc, .docx, .png, .jpg, .jpeg, .gif, .mp4, .mp3, .txt</span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="IsPublic" type="checkbox" class="form-check-input" />
+        <label asp-for="IsPublic" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2({ placeholder: "Select Project", allowClear: true });
+            $('#ProjectId').val('@Model.ProjectId').trigger('change');
+        });
+    </script>
+}

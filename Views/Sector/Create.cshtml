@@ -1,0 +1,156 @@
+﻿@model Projo.Models.Sector
+
+@{
+    ViewData["Title"] = "Create Sector";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-xxl-6">
+            <!-- Create Sector Card -->
+            <div class="card shadow-lg border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-success text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                            <i class="fas fa-plus-circle fa-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="h3 mb-1"><i class="fas fa-industry me-2"></i>Create New Sector</h2>
+                            <p class="mb-0 opacity-75">Add a new sector to the system</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-5">
+                    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-4">
+                                    <label asp-for="SectorName" class="form-label fw-semibold fs-5">
+                                        <i class="fas fa-signature me-2 text-success"></i>Sector Name
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-success bg-opacity-10 border-success">
+                                            <i class="fas fa-tag text-success"></i>
+                                        </span>
+                                        <input asp-for="SectorName" class="form-control form-control-lg uniform-input"
+                                               placeholder="Enter sector name" />
+                                    </div>
+                                    <span asp-validation-for="SectorName" class="text-danger fw-semibold mt-2 d-block">
+                                        @* <i class="fas fa-exclamation-circle me-1"></i> *@
+                                    </span>
+                                    <small class="text-muted mt-1 d-block">
+                                        <i class="fas fa-info-circle me-1"></i>
+                                        Enter the name of the sector (e.g., Agriculture, Healthcare, Education)
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold fs-5 d-block">
+                                        <i class="fas fa-toggle-on me-2 text-success"></i>Status
+                                    </label>
+                                    <div class="card border-success border-opacity-25">
+                                        <div class="card-body">
+                                            <div class="form-check form-switch mb-0">
+                                                <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                                       role="switch" id="isActiveSwitch" style="width: 3.5rem; height: 1.75rem;">
+                                                <label class="form-check-label fw-semibold fs-5 ms-3" for="isActiveSwitch">
+                                                    Active Status
+                                                </label>
+                                                <div class="mt-2">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-lightbulb me-1"></i>
+                                                        Toggle to activate or deactivate this sector in the system
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg uniform-btn">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg uniform-btn">
+                                <i class="fas fa-save me-2"></i>Save Sector
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Information Card -->
+            <div class="card shadow-sm border-info mt-4">
+                <div class="card-header bg-info bg-opacity-10 border-info">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2 text-info"></i>Sector Information</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 text-info rounded-circle p-2 me-3">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Project Categorization</h6>
+                                    <small class="text-muted">Sectors help categorize projects by industry</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                    <i class="fas fa-filter"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Filtering</h6>
+                                    <small class="text-muted">Filter projects by sector for better organization</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bootstrap form validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Auto-focus first input field
+            document.querySelector('input[type="text"]')?.focus();
+        });
+    </script>
+}

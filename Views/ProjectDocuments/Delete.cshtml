@@ -1,0 +1,23 @@
+﻿@model Projo.Models.ProjectDocument
+
+@{
+    ViewData["Title"] = "Delete Document";
+}
+
+<h2>Delete Document</h2>
+
+<div class="alert alert-danger">
+    <p>Are you sure you want to delete this document?</p>
+</div>
+
+<div class="card p-3">
+    <p><strong>Project:</strong> @Model.Project?.ProjectName</p>
+    <p><strong>Title:</strong> @Model.Title</p>
+    <p><strong>Original File:</strong> @Model.OriginalFileName</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="DocumentId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

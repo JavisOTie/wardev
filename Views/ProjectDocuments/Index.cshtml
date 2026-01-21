@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Projo.Models.ProjectDocument>
+
+@{
+    ViewData["Title"] = "Project Documents";
+}
+
+<h2>Project Documents</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Upload New Document</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Uploaded By</th>
+            <th>Upload Date</th>
+            <th>Public</th>
+            <th>File Size (KB)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr>
+                <td>@doc.Project?.ProjectName</td>
+                <td>@doc.Title</td>
+                <td>@doc.DocumentType</td>
+                <td>@doc.UploadedBy</td>
+                <td>@doc.UploadDate.ToShortDateString()</td>
+                <td>@(doc.IsPublic ? "Yes" : "No")</td>
+                <td>@(doc.FileSize / 1024)</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@doc.DocumentId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@doc.DocumentId" class="btn btn-primary btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@doc.DocumentId" class="btn btn-danger btn-sm">Delete</a>
+                    <a asp-action="Download" asp-route-id="@doc.DocumentId" class="btn btn-success btn-sm">Download</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

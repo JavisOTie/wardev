@@ -1,0 +1,70 @@
+﻿@model Projo.Models.ProjectDocument
+
+@{
+    ViewData["Title"] = "Upload Document";
+}
+
+<h2>Upload Document</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="ProjectId"></label>
+        <select asp-for="ProjectId" asp-items="ViewBag.ProjectId" class="form-control select2">
+            <option value="">-- Select Project --</option>
+        </select>
+        <span asp-validation-for="ProjectId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DocumentType"></label>
+        <input asp-for="DocumentType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Choose File</label>
+        <input type="file" name="file" class="form-control" />
+        <span class="text-muted">Allowed: .pdf, .doc, .docx, .png, .jpg, .jpeg, .gif, .mp4, .mp3, .txt</span>
+        <span asp-validation-for="FilePath" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UploadedBy"></label>
+        <input asp-for="UploadedBy" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="UploadDate"></label>
+        <input asp-for="UploadDate" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="IsPublic" type="checkbox" class="form-check-input" />
+        <label asp-for="IsPublic" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Upload</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2({ placeholder: "Select Project", allowClear: true });
+        });
+    </script>
+}

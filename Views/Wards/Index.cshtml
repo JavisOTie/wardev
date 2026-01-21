@@ -1,0 +1,516 @@
+﻿@model IEnumerable<Projo.Models.Ward>
+
+@{
+    ViewData["Title"] = "Wards";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 text-primary"><i class="fas fa-map-signs me-2"></i>Wards Management</h1>
+            <p class="text-muted mb-0">Manage all wards in the system</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-lg uniform-btn">
+            <i class="fas fa-plus-circle me-2"></i>Add New Ward
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary bg-gradient text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-normal">Total Wards</h6>
+                            <h3 class="fw-bold mb-0">@Model.Count()</h3>
+                        </div>
+                        <i class="fas fa-map-signs fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success bg-gradient text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-normal">Active Wards</h6>
+                            <h3 class="fw-bold mb-0">@Model.Count(w => w.IsActive)</h3>
+                        </div>
+                        <i class="fas fa-check-circle fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-info bg-gradient text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-normal">Total Population</h6>
+                            <h3 class="fw-bold mb-0">@Model.Sum(w => w.Population).ToString("N0")</h3>
+                        </div>
+                        <i class="fas fa-users fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning bg-gradient text-white mb-4 shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="fw-normal">Avg. Population</h6>
+                            <h3 class="fw-bold mb-0">@(Model.Any() ? ((int)Model.Average(w => w.Population)).ToString("N0") : "0")</h3>
+                        </div>
+                        <i class="fas fa-chart-line fa-2x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-primary text-white"><i class="fas fa-search"></i></span>
+                        <input type="text" class="form-control form-control-lg" id="searchInput" placeholder="Search wards by name, code, or representative...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select form-select-lg" id="statusFilter">
+                        <option value="">All Status</option>
+                        <option value="active">Active Only</option>
+                        <option value="inactive">Inactive Only</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select form-select-lg" id="countyFilter">
+                        <option value="">All Counties</option>
+                        @foreach (var county in Model.Select(w => w.County?.CountyName).Where(c => c != null).Distinct().OrderBy(c => c))
+                        {
+                            <option value="@county">@county</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wards Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-white border-bottom-0 py-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-table me-2"></i>Wards List</h5>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-lg" onclick="resetFilters()">
+                        <i class="fas fa-redo me-1"></i>Reset Filters
+                    </button>
+                    <button class="btn btn-outline-primary btn-lg" onclick="exportTable()">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0" id="wardsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">
+                                <i class="fas fa-map-pin me-2"></i>Ward Name
+                            </th>
+                            <th>
+                                <i class="fas fa-hashtag me-2"></i>Ward Code
+                            </th>
+                            <th>
+                                <i class="fas fa-city me-2"></i>County
+                            </th>
+                            <th>
+                                <i class="fas fa-users me-2"></i>Population
+                            </th>
+                            <th>
+                                <i class="fas fa-user-tie me-2"></i>Representative
+                            </th>
+                            <th>
+                                <i class="fas fa-toggle-on me-2"></i>Status
+                            </th>
+                            <th class="text-end pe-4" style="min-width: 240px;">
+                                <i class="fas fa-cogs me-2"></i>Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var ward in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold">
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+                                                <i class="fas fa-map-signs"></i>
+                                            </div>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            @ward.WardName
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary bg-opacity-25 text-dark fs-6 px-3 py-2">@ward.WardCode</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-10 text-info fs-6 px-3 py-2">
+                                        <i class="fas fa-map-marker-alt me-1"></i>@ward.County?.CountyName
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="progress flex-grow-1 me-2" style="height: 10px;">
+                                            @{
+                                                var maxPop = Model.Any() ? Model.Max(w => w.Population) : 0;
+                                                var percentage = maxPop > 0 ? (ward.Population / (double)maxPop) * 100 : 0;
+                                            }
+                                            <div class="progress-bar bg-success" role="progressbar"
+                                                 style="width: @(percentage)%"
+                                                 aria-valuenow="@percentage"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100">
+                                            </div>
+                                        </div>
+                                        <span class="fw-bold fs-6">@ward.Population.ToString("N0")</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-2 me-3">
+                                            <i class="fas fa-user-tie"></i>
+                                        </div>
+                                        <div>
+                                            <span class="fw-semibold">@ward.WardRepresentative</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (ward.IsActive)
+                                    {
+                                        <span class="badge bg-success rounded-pill fs-6 px-3 py-2">
+                                            <i class="fas fa-check-circle me-1"></i>Active
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger rounded-pill fs-6 px-3 py-2">
+                                            <i class="fas fa-times-circle me-1"></i>Inactive
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a asp-action="Details" asp-route-id="@ward.WardId"
+                                           class="btn btn-info btn-lg action-btn"
+                                           title="View Details"
+                                           data-bs-toggle="tooltip">
+                                            <i class="fas fa-eye me-2"></i>Details
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@ward.WardId"
+                                           class="btn btn-warning btn-lg action-btn"
+                                           title="Edit Ward"
+                                           data-bs-toggle="tooltip">
+                                            <i class="fas fa-edit me-2"></i>Edit
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@ward.WardId"
+                                           class="btn btn-danger btn-lg action-btn"
+                                           title="Delete Ward"
+                                           data-bs-toggle="tooltip">
+                                            <i class="fas fa-trash-alt me-2"></i>Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white border-top-0 py-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="text-muted fs-5">
+                    <i class="fas fa-database me-2"></i>
+                    Showing <span id="rowCount" class="fw-bold">@Model.Count()</span> of @Model.Count() wards
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-none d-md-block">
+                        <span class="text-muted me-3">
+                            <i class="fas fa-filter me-1"></i>
+                            Filtered by: <span id="filterStatus">All</span>
+                        </span>
+                    </div>
+                    <nav>
+                        <ul class="pagination pagination-lg mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">
+                                    <i class="fas fa-chevron-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- Initialize Bootstrap tooltips -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const statusFilter = document.getElementById('statusFilter');
+            const countyFilter = document.getElementById('countyFilter');
+            const tableRows = document.querySelectorAll('#wardsTable tbody tr');
+            const rowCount = document.getElementById('rowCount');
+            const filterStatus = document.getElementById('filterStatus');
+
+            function filterTable() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const statusValue = statusFilter.value;
+                const countyValue = countyFilter.value;
+                let visibleCount = 0;
+                let filterText = [];
+
+                if (searchTerm) filterText.push(`Search: "${searchTerm}"`);
+                if (statusValue) filterText.push(`Status: ${statusValue}`);
+                if (countyValue) filterText.push(`County: ${countyValue}`);
+
+                filterStatus.textContent = filterText.length > 0 ? filterText.join(', ') : 'All';
+
+                tableRows.forEach(row => {
+                    const wardName = row.cells[0].textContent.toLowerCase();
+                    const wardCode = row.cells[1].textContent.toLowerCase();
+                    const county = row.cells[2].textContent.toLowerCase();
+                    const representative = row.cells[4].textContent.toLowerCase();
+                    const status = row.cells[5].textContent.toLowerCase();
+
+                    let matchesSearch = wardName.includes(searchTerm) ||
+                                       wardCode.includes(searchTerm) ||
+                                       representative.includes(searchTerm) ||
+                                       county.includes(searchTerm);
+                    let matchesStatus = statusValue === '' ||
+                        (statusValue === 'active' && status.includes('active')) ||
+                        (statusValue === 'inactive' && status.includes('inactive'));
+                    let matchesCounty = countyValue === '' ||
+                        county.includes(countyValue.toLowerCase());
+
+                    if (matchesSearch && matchesStatus && matchesCounty) {
+                        row.style.display = '';
+                        visibleCount++;
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+
+                rowCount.textContent = visibleCount;
+            }
+
+            function resetFilters() {
+                searchInput.value = '';
+                statusFilter.value = '';
+                countyFilter.value = '';
+                filterTable();
+            }
+
+            function exportTable() {
+                // Simple export functionality
+                alert('Export functionality would be implemented here. Currently showing ' + rowCount.textContent + ' records.');
+            }
+
+            searchInput.addEventListener('input', filterTable);
+            statusFilter.addEventListener('change', filterTable);
+            countyFilter.addEventListener('change', filterTable);
+
+            // Add click handlers for new buttons
+            document.querySelector('[onclick="resetFilters()"]').addEventListener('click', resetFilters);
+            document.querySelector('[onclick="exportTable()"]').addEventListener('click', exportTable);
+        });
+    </script>
+
+    <style>
+        /* Uniform button styling for all pages */
+        .uniform-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.85rem 2.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 55px;
+        }
+
+        .action-btn {
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-width: 120px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 45px;
+        }
+
+            .uniform-btn:hover, .action-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+        /* Form control styling */
+        .form-control-lg {
+            font-size: 1.1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .form-control-lg:focus {
+                border-color: #6366f1;
+                box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+                transform: translateY(-1px);
+            }
+
+        .input-group-lg .input-group-text {
+            border-radius: 10px 0 0 10px;
+            font-size: 1.2rem;
+            padding: 0.75rem 1rem;
+        }
+
+        /* Table styling */
+        table {
+            font-size: 1.05rem;
+        }
+
+        th, td {
+            padding: 1.25rem 1rem !important;
+            vertical-align: middle;
+        }
+
+        /* Badge styling */
+        .badge.fs-6 {
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+        }
+
+        /* Progress bar styling */
+        .progress {
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        /* Card styling */
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            border-radius: 15px 15px 0 0 !important;
+        }
+
+        /* Select2 customization */
+        .select2-container--bootstrap-5 .select2-selection {
+            height: 56px !important;
+            padding: 0.5rem 1rem !important;
+            font-size: 1.1rem !important;
+            border-radius: 0 10px 10px 0 !important;
+            border-color: #dee2e6 !important;
+        }
+
+            .select2-container--bootstrap-5 .select2-selection:focus {
+                border-color: #6366f1 !important;
+                box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25) !important;
+            }
+
+        /* Button colors */
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: none;
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            border: none;
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+            color: white;
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid #64748b;
+            color: #64748b;
+        }
+
+            .btn-outline-secondary:hover {
+                background-color: #64748b;
+                border-color: #64748b;
+                color: white;
+            }
+
+        .btn-outline-danger {
+            border: 2px solid #ef4444;
+            color: #ef4444;
+        }
+
+            .btn-outline-danger:hover {
+                background-color: #ef4444;
+                border-color: #ef4444;
+                color: white;
+            }
+    </style>
+}

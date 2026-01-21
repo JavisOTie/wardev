@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Projo.Models.ProjectFeedback>
+
+@{
+    ViewData["Title"] = "Project Feedbacks";
+}
+
+<h2>Project Feedbacks</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Add New Feedback</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>User Name</th>
+            <th>User Email</th>
+            <th>Feedback</th>
+            <th>Observed Status</th>
+            <th>Completion %</th>
+            <th>Date Visited</th>
+            <th>Approved</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Project?.ProjectName</td>
+                <td>@item.UserName</td>
+                <td>@item.UserEmail</td>
+                <td>@item.FeedbackText</td>
+                <td>@item.ObservedStatus</td>
+                <td>@item.PercentageComplete %</td>
+                <td>@item.DateVisited.ToShortDateString()</td>
+                <td>@(item.IsApproved ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.FeedbackId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.FeedbackId" class="btn btn-primary btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.FeedbackId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

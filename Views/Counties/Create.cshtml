@@ -1,0 +1,126 @@
+﻿@model Projo.Models.County
+
+@{
+    ViewData["Title"] = "Add County";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h2 class="h4 mb-0"><i class="fas fa-plus-circle me-2"></i>Add New County</h2>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CountyName" class="form-label fw-semibold">
+                                    <i class="fas fa-map-marker-alt me-1"></i>County Name
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-city"></i></span>
+                                    <input asp-for="CountyName" class="form-control form-control-lg" placeholder="Enter county name" />
+                                </div>
+                                <span asp-validation-for="CountyName" class="text-danger small mt-1"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CountyCode" class="form-label fw-semibold">
+                                    <i class="fas fa-hashtag me-1"></i>County Code
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-code"></i></span>
+                                    <input asp-for="CountyCode" class="form-control form-control-lg" placeholder="Enter county code" />
+                                </div>
+                                <span asp-validation-for="CountyCode" class="text-danger small mt-1"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Region" class="form-label fw-semibold">
+                                    <i class="fas fa-globe-africa me-1"></i>Region
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-map"></i></span>
+                                    <input asp-for="Region" class="form-control form-control-lg" placeholder="Enter region" />
+                                </div>
+                                <span asp-validation-for="Region" class="text-danger small mt-1"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Population" class="form-label fw-semibold">
+                                    <i class="fas fa-users me-1"></i>Population
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user-friends"></i></span>
+                                    <input asp-for="Population" class="form-control form-control-lg" placeholder="Enter population" type="number" />
+                                </div>
+                                <span asp-validation-for="Population" class="text-danger small mt-1"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsActive" class="form-check-input" type="checkbox" role="switch" id="isActiveSwitch">
+                                <label class="form-check-label fw-semibold" for="isActiveSwitch">
+                                    <i class="fas fa-toggle-on me-1"></i>Active Status
+                                </label>
+                            </div>
+                            <small class="text-muted">Toggle to activate or deactivate this county</small>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary px-4">
+                                <i class="fas fa-save me-2"></i>Save County
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card border-info mt-4 shadow-sm">
+                <div class="card-header bg-info bg-opacity-10 border-info">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Quick Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="fas fa-check-circle text-success me-2"></i>County code must be unique</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Population should be a valid number</li>
+                        <li><i class="fas fa-check-circle text-success me-2"></i>Active counties will appear in dropdowns</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Add Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        // Bootstrap form validation
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
+}

@@ -1,0 +1,443 @@
+﻿@model Projo.Models.County
+
+@{
+    ViewData["Title"] = "Edit County";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-xxl-6">
+            <!-- Edit County Card -->
+            <div class="card shadow-lg border-0">
+                <!-- Card Header -->
+                <div class="card-header bg-primary text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-white bg-opacity-25 rounded-circle p-3 me-3">
+                            <i class="fas fa-edit fa-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="h3 mb-1"><i class="fas fa-map-marked-alt me-2"></i>Edit County</h2>
+                            <p class="mb-0 opacity-75">Update county information and settings</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="card-body p-5">
+                    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+                        <input type="hidden" asp-for="CountyId" />
+
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-3"><i class="fas fa-info-circle me-2"></i>Basic Information</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="CountyName" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-city me-2 text-primary"></i>County Name
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-primary bg-opacity-10 border-primary">
+                                                <i class="fas fa-landmark text-primary"></i>
+                                            </span>
+                                            <input asp-for="CountyName" class="form-control form-control-lg border-primary border-opacity-25"
+                                                   placeholder="Enter county name" />
+                                        </div>
+                                        @* <span asp-validation-for="CountyName" class="text-danger fw-semibold mt-2 d-block">
+                                            <i class="fas fa-exclamation-circle me-1"></i>
+                                            <span asp-validation-for="CountyName"></span>
+                                        </span> *@
+                                        <small class="text-muted mt-1 d-block">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Enter the official name of the county
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="CountyCode" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-hashtag me-2 text-primary"></i>County Code
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-primary bg-opacity-10 border-primary">
+                                                <i class="fas fa-code text-primary"></i>
+                                            </span>
+                                            <input asp-for="CountyCode" class="form-control form-control-lg border-primary border-opacity-25"
+                                                   placeholder="Enter county code" />
+                                        </div>
+                                        @* <span asp-validation-for="CountyCode" class="text-danger fw-semibold mt-2 d-block">
+                                            <i class="fas fa-exclamation-circle me-1"></i>
+                                            <span asp-validation-for="CountyCode"></span>
+                                        </span> *@
+                                        <small class="text-muted mt-1 d-block">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Unique identifier for the county
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="Region" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-globe-africa me-2 text-primary"></i>Region
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-primary bg-opacity-10 border-primary">
+                                                <i class="fas fa-map-marker-alt text-primary"></i>
+                                            </span>
+                                            <input asp-for="Region" class="form-control form-control-lg border-primary border-opacity-25"
+                                                   placeholder="Enter region" />
+                                        </div>
+                                        @* <span asp-validation-for="Region" class="text-danger fw-semibold mt-2 d-block">
+                                            <i class="fas fa-exclamation-circle me-1"></i>
+                                            <span asp-validation-for="Region"></span>
+                                        </span> *@
+                                        <small class="text-muted mt-1 d-block">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Geographical region where the county is located
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="mb-4">
+                                        <label asp-for="Population" class="form-label fw-semibold fs-5">
+                                            <i class="fas fa-users me-2 text-primary"></i>Population
+                                        </label>
+                                        <div class="input-group input-group-lg">
+                                            <span class="input-group-text bg-primary bg-opacity-10 border-primary">
+                                                <i class="fas fa-user-friends text-primary"></i>
+                                            </span>
+                                            <input asp-for="Population" class="form-control form-control-lg border-primary border-opacity-25"
+                                                   placeholder="Enter population" type="number" />
+                                        </div>
+                                        @* <span asp-validation-for="Population" class="text-danger fw-semibold mt-2 d-block">
+                                            <i class="fas fa-exclamation-circle me-1"></i>
+                                            <span asp-validation-for="Population"></span>
+                                        </span> *@
+                                        <small class="text-muted mt-1 d-block">
+                                            <i class="fas fa-info-circle me-1"></i>
+                                            Current population count
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <h5 class="text-primary mb-3"><i class="fas fa-toggle-on me-2"></i>Status Settings</h5>
+                            <div class="card border-primary border-opacity-25">
+                                <div class="card-body">
+                                    <div class="form-check form-switch mb-0">
+                                        <input asp-for="IsActive" class="form-check-input" type="checkbox"
+                                               role="switch" id="isActiveSwitch" style="width: 3.5rem; height: 1.75rem;">
+                                        <label class="form-check-label fw-semibold fs-5 ms-3" for="isActiveSwitch">
+                                            <i class="fas fa-power-off me-2"></i>Active Status
+                                        </label>
+                                        <div class="mt-2">
+                                            <small class="text-muted">
+                                                <i class="fas fa-lightbulb me-1"></i>
+                                                Toggle to activate or deactivate this county in the system
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg action-btn">
+                                <i class="fas fa-arrow-left me-2"></i>Cancel
+                            </a>
+                            <div class="d-flex gap-3">
+                                <button type="button" class="btn btn-outline-danger btn-lg action-btn" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                    <i class="fas fa-trash-alt me-2"></i>Delete
+                                </button>
+                                <button type="submit" class="btn btn-primary btn-lg action-btn">
+                                    <i class="fas fa-save me-2"></i>Update County
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content border-danger">
+                        <div class="modal-header bg-danger text-white">
+                            <h5 class="modal-title">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Confirm Delete
+                            </h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="text-center mb-4">
+                                <div class="bg-danger bg-opacity-10 text-danger rounded-circle p-4 d-inline-block mb-3">
+                                    <i class="fas fa-trash-alt fa-2x"></i>
+                                </div>
+                                <h4 class="fw-bold">Delete @Model.CountyName?</h4>
+                                <p class="text-muted">
+                                    Are you sure you want to delete this county? This action cannot be undone and will remove all associated data.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="modal-footer d-flex justify-content-center gap-3">
+                            <button type="button" class="btn btn-outline-secondary btn-lg modal-action-btn" data-bs-dismiss="modal">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </button>
+                            <a asp-action="Delete" asp-route-id="@Model.CountyId" class="btn btn-danger btn-lg modal-action-btn">
+                                <i class="fas fa-trash-alt me-2"></i>Delete County
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information Card -->
+            <div class="card shadow-sm border-info mt-4">
+                <div class="card-header bg-info bg-opacity-10 border-info">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2 text-info"></i>Editing Guidelines</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-info bg-opacity-10 text-info rounded-circle p-2 me-3">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Data Integrity</h6>
+                                    <small class="text-muted">Ensure all information is accurate and up-to-date</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 text-success rounded-circle p-2 me-3">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Real-time Updates</h6>
+                                    <small class="text-muted">Changes are reflected immediately in the system</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-warning bg-opacity-10 text-warning rounded-circle p-2 me-3">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Validation</h6>
+                                    <small class="text-muted">All fields are validated before submission</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Add Font Awesome -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Bootstrap form validation
+            (function () {
+                'use strict'
+                var forms = document.querySelectorAll('.needs-validation')
+                Array.prototype.slice.call(forms)
+                    .forEach(function (form) {
+                        form.addEventListener('submit', function (event) {
+                            if (!form.checkValidity()) {
+                                event.preventDefault()
+                                event.stopPropagation()
+                            }
+                            form.classList.add('was-validated')
+                        }, false)
+                    })
+            })();
+
+            // Auto-focus first input field
+            document.querySelector('input[type="text"]')?.focus();
+
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // Add input animations
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('input-focused');
+                });
+
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('input-focused');
+                });
+            });
+        });
+    </script>
+
+    <style>
+        /* Custom styles for the edit form */
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            border-radius: 15px 15px 0 0 !important;
+        }
+
+        .form-control-lg {
+            font-size: 1.1rem;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+            .form-control-lg:focus {
+                border-color: #6366f1;
+                box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+                transform: translateY(-1px);
+            }
+
+        .input-group-text {
+            border-radius: 10px 0 0 10px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-focused .input-group-text {
+            background-color: rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+
+        /* Uniform button sizing */
+        .action-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.85rem 2.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 55px;
+        }
+
+        .modal-action-btn {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.85rem 2rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            min-width: 160px;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 55px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #4f46e5, #4338ca);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            }
+
+        .btn-outline-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(100, 116, 139, 0.2);
+        }
+
+        .btn-outline-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Form switch custom styling */
+        .form-switch .form-check-input {
+            background-color: #dee2e6;
+            border-color: #adb5bd;
+        }
+
+            .form-switch .form-check-input:checked {
+                background-color: #6366f1;
+                border-color: #6366f1;
+            }
+
+        /* Modal styling */
+        .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Validation styling */
+        .field-validation-error {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: rgba(220, 53, 69, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin-top: 0.5rem;
+        }
+
+        /* Status toggle styling */
+        .form-switch .form-check-input {
+            width: 3.5rem !important;
+            height: 1.75rem !important;
+            margin-top: 0.25rem;
+        }
+
+        /* Hover effects for cards */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+        /* Border animations */
+        .border-primary {
+            border-width: 2px;
+        }
+
+        /* Button container adjustments */
+        .d-flex.gap-3 {
+            gap: 1rem !important;
+        }
+
+        .modal-footer.d-flex.justify-content-center.gap-3 {
+            gap: 1.5rem !important;
+        }
+    </style>
+}
