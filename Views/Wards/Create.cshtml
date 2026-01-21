@@ -1,0 +1,78 @@
+@model wards.Models.Ward
+
+@{
+    ViewData["Title"] = "Create Ward";
+}
+
+<h1>Create Ward</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Ward Name -->
+            <div class="form-group mb-3">
+                <label asp-for="WardName" class="form-label"></label>
+                <input asp-for="WardName" class="form-control" />
+                <span asp-validation-for="WardName" class="text-danger"></span>
+            </div>
+
+            <!-- County Select -->
+            <div class="form-group mb-3">
+                <label asp-for="CountyId" class="form-label">County</label>
+                <select asp-for="CountyId" class="form-select select2" asp-items="ViewBag.CountyList">
+                    <option value="">-- Select County --</option>
+                </select>
+                <span asp-validation-for="CountyId" class="text-danger"></span>
+            </div>
+
+            <!-- Ward Code -->
+            <div class="form-group mb-3">
+                <label asp-for="WardCode" class="form-label"></label>
+                <input asp-for="WardCode" class="form-control" />
+                <span asp-validation-for="WardCode" class="text-danger"></span>
+            </div>
+
+            <!-- Population -->
+            <div class="form-group mb-3">
+                <label asp-for="Population" class="form-label"></label>
+                <input asp-for="Population" class="form-control" />
+                <span asp-validation-for="Population" class="text-danger"></span>
+            </div>
+
+            <!-- Ward Representative -->
+            <div class="form-group mb-3">
+                <label asp-for="WardRepresentative" class="form-label"></label>
+                <input asp-for="WardRepresentative" class="form-control" />
+                <span asp-validation-for="WardRepresentative" class="text-danger"></span>
+            </div>
+
+            <!-- Is Active -->
+            <div class="form-check mb-3">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+            </div>
+
+            <!-- Buttons -->
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-secondary">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2({
+                theme: 'bootstrap-5',
+                width: '100%',
+                placeholder: "-- Select County --"
+            });
+        });
+    </script>
+}

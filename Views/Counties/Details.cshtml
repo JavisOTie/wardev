@@ -1,0 +1,586 @@
+@model wards.Models.County
+
+@{
+    ViewData["Title"] = "County Details";
+}
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-action="Index" class="text-decoration-none">
+                            <i class="bi bi-building me-1"></i>Counties
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        @Model?.CountyName Details
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="display-5 mb-2" style="color: #1976d2;">
+                        <i class="bi bi-info-circle me-3"></i>County Details
+                    </h1>
+                    <p class="text-muted">View detailed information about @Model?.CountyName county</p>
+                </div>
+                <div class="btn-group" role="group">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Main Details Card -->
+            <div class="card border-0 shadow-lg mb-4">
+                <div class="card-header bg-gradient-primary text-white py-4">
+                    <div class="d-flex align-items-center">
+                        <div class="icon-circle bg-white bg-opacity-25 me-3">
+                            <i class="bi bi-building text-white"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0">@Model?.CountyName County Information</h5>
+                            <small class="opacity-75">Complete details and statistics</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="row">
+                        <!-- County Information -->
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-section">
+                                <h6 class="section-title">
+                                    <i class="bi bi-geo-alt me-2"></i>Basic Information
+                                </h6>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-tag me-2"></i>County Name
+                                    </span>
+                                    <span class="detail-value">
+                                        @Model?.CountyName
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-hash me-2"></i>County Code
+                                    </span>
+                                    <span class="detail-value badge bg-secondary">
+                                        @Model?.CountyCode
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-compass me-2"></i>Region
+                                    </span>
+                                    <span class="detail-value">
+                                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 py-2 px-3">
+                                            <i class="bi bi-globe me-1"></i>@Model?.Region
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="col-md-6 mb-4">
+                            <div class="detail-section">
+                                <h6 class="section-title">
+                                    <i class="bi bi-bar-chart me-2"></i>Statistics
+                                </h6>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-people me-2"></i>Population
+                                    </span>
+                                    <span class="detail-value">
+                                        <span class="population-display">
+                                            @(Model?.Population?.ToString("N0") ?? "0")
+                                        </span>
+                                        <small class="text-muted ms-2">residents</small>
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-activity me-2"></i>Status
+                                    </span>
+                                    <span class="detail-value">
+                                        @if (Model?.IsActive == true)
+                                        {
+                                            <span class="badge bg-success py-2 px-3">
+                                                <i class="bi bi-check-circle me-1"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger py-2 px-3">
+                                                <i class="bi bi-x-circle me-1"></i> Inactive
+                                            </span>
+                                        }
+                                    </span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">
+                                        <i class="bi bi-calendar me-2"></i>County ID
+                                    </span>
+                                    <span class="detail-value text-muted">
+                                        @Model?.CountyId
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="detail-section">
+                                <h6 class="section-title">
+                                    <i class="bi bi-info-square me-2"></i>Additional Information
+                                </h6>
+                                <div class="alert alert-info bg-light border-0">
+                                    <div class="d-flex">
+                                        <div class="me-3">
+                                            <i class="bi bi-lightbulb text-info fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="alert-heading">County Details</h6>
+                                            <p class="mb-0">
+                                                This county is located in the <strong>@Model?.Region</strong> region and has a population of
+                                                <strong>@(Model?.Population?.ToString("N0") ?? "0") residents</strong>.
+                                                @if (Model?.IsActive == true)
+                                                {
+                                                    <span>It is currently <strong class="text-success">active</strong> in the system.</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>It is currently <strong class="text-danger">inactive</strong> in the system.</span>
+                                                }
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title mb-3">
+                        <i class="bi bi-gear me-2"></i>County Management
+                    </h6>
+                    <div class="btn-group-vertical btn-group-lg w-100" role="group" aria-label="County actions">
+                        <a asp-action="Edit" asp-route-id="@Model?.CountyId" class="btn btn-warning text-start mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-circle-sm bg-warning bg-opacity-25 me-3">
+                                    <i class="bi bi-pencil-square text-warning"></i>
+                                </div>
+                                <div class="text-start">
+                                    <strong>Edit County</strong>
+                                    <small class="d-block text-muted">Update county information and settings</small>
+                                </div>
+                                <div class="ms-auto">
+                                    <i class="bi bi-chevron-right"></i>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-circle-sm bg-secondary bg-opacity-25 me-3">
+                                    <i class="bi bi-arrow-left text-secondary"></i>
+                                </div>
+                                <div class="text-start">
+                                    <strong>Back to Counties List</strong>
+                                    <small class="d-block text-muted">Return to all counties overview</small>
+                                </div>
+                                <div class="ms-auto">
+                                    <i class="bi bi-chevron-right"></i>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar with Quick Stats -->
+        <div class="col-lg-4">
+            <!-- Quick Stats Card -->
+            <div class="card border-0 shadow-lg mb-4">
+                <div class="card-header bg-gradient-info text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-speedometer2 me-2"></i>Quick Stats
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="quick-stat">
+                        <div class="quick-stat-icon bg-primary bg-opacity-10">
+                            <i class="bi bi-people text-primary"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-label">Population Density</span>
+                            <span class="quick-stat-value" id="densityValue">Calculating...</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat">
+                        <div class="quick-stat-icon bg-success bg-opacity-10">
+                            <i class="bi bi-check-circle text-success"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-label">Status</span>
+                            <span class="quick-stat-value">
+                                @if (Model?.IsActive == true)
+                                {
+                                    <span class="text-success">? Active</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">? Inactive</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat">
+                        <div class="quick-stat-icon bg-warning bg-opacity-10">
+                            <i class="bi bi-building text-warning"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-label">County Type</span>
+                            <span class="quick-stat-value">Administrative</span>
+                        </div>
+                    </div>
+
+                    <div class="quick-stat">
+                        <div class="quick-stat-icon bg-info bg-opacity-10">
+                            <i class="bi bi-calendar text-info"></i>
+                        </div>
+                        <div class="quick-stat-info">
+                            <span class="quick-stat-label">Last Updated</span>
+                            <span class="quick-stat-value">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Card -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title mb-3">
+                        <i class="bi bi-question-circle me-2"></i>Need Help?
+                    </h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <a href="#" class="text-decoration-none d-flex align-items-center text-dark">
+                                <div class="icon-circle-sm bg-primary bg-opacity-10 me-3">
+                                    <i class="bi bi-file-earmark-text text-primary"></i>
+                                </div>
+                                <span>View county documentation</span>
+                            </a>
+                        </li>
+                        <li class="mb-3">
+                            <a href="#" class="text-decoration-none d-flex align-items-center text-dark">
+                                <div class="icon-circle-sm bg-success bg-opacity-10 me-3">
+                                    <i class="bi bi-chat-dots text-success"></i>
+                                </div>
+                                <span>Contact support team</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-decoration-none d-flex align-items-center text-dark">
+                                <div class="icon-circle-sm bg-info bg-opacity-10 me-3">
+                                    <i class="bi bi-shield-check text-info"></i>
+                                </div>
+                                <span>Security guidelines</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Custom Styles for Details Page */
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%) !important;
+    }
+
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #17a2b8 0%, #0d6b7a 100%) !important;
+    }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .icon-circle-sm {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .detail-section {
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        color: #1976d2;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid #e9ecef;
+        display: flex;
+        align-items: center;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+    .detail-label {
+        color: #6c757d;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+
+    .detail-value {
+        color: #212529;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    .population-display {
+        font-size: 1.25rem;
+        color: #198754;
+        font-weight: 700;
+    }
+
+    .quick-stat {
+        display: flex;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+        .quick-stat:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+    .quick-stat-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-right: 1rem;
+    }
+
+    .quick-stat-info {
+        flex: 1;
+    }
+
+    .quick-stat-label {
+        display: block;
+        color: #6c757d;
+        font-size: 0.875rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .quick-stat-value {
+        display: block;
+        color: #212529;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .btn-group-vertical .btn {
+        border-radius: 10px !important;
+        padding: 1.25rem;
+        text-align: left;
+        transition: all 0.3s ease;
+        border: 1px solid #dee2e6;
+    }
+
+        .btn-group-vertical .btn:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        border: none;
+        color: #212529;
+    }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #e0a800 0%, #c69500 100%);
+            color: #212529;
+        }
+
+    .breadcrumb {
+        background-color: transparent;
+        padding: 0;
+        margin-bottom: 1rem;
+    }
+
+    .breadcrumb-item a {
+        color: #1976d2;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+        .breadcrumb-item a:hover {
+            color: #0d47a1;
+            text-decoration: underline;
+        }
+
+    .alert-info {
+        border-radius: 10px;
+        border-left: 4px solid #17a2b8;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .detail-item {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .detail-value {
+            margin-top: 0.5rem;
+            text-align: left;
+        }
+
+        .btn-group-vertical .btn {
+            padding: 1rem;
+        }
+
+        .display-5 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Calculate population density (mock calculation)
+            function calculateDensity() {
+                // In a real application, you would have area data
+                // This is a mock calculation for demonstration
+                var population = @(Model?.Population ?? 0);
+                var density = population > 0 ? Math.round(population / 1000) : 0;
+                $('#densityValue').text(density.toLocaleString() + ' per 1000 km²');
+            }
+
+            calculateDensity();
+
+            // Format population with animation
+            function animatePopulation() {
+                var populationElement = $('.population-display');
+                var population = populationElement.text().replace(/,/g, '');
+                var num = parseInt(population);
+
+                if (!isNaN(num)) {
+                    populationElement.prop('Counter', 0).animate({
+                        Counter: num
+                    }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function (now) {
+                            populationElement.text(Math.ceil(now).toLocaleString());
+                        }
+                    });
+                }
+            }
+
+            // Start animation after a delay
+            setTimeout(animatePopulation, 500);
+
+            // Add tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Add click effects to action buttons
+            $('.btn-group-vertical .btn').on('click', function() {
+                $(this).find('.icon-circle-sm').css({
+                    'transform': 'scale(1.1)',
+                    'transition': 'transform 0.2s ease'
+                });
+
+                setTimeout(function() {
+                    $(this).find('.icon-circle-sm').css('transform', 'scale(1)');
+                }.bind(this), 200);
+            });
+
+            // Copy county code on click
+            $('.badge.bg-secondary').on('click', function() {
+                var code = $(this).text();
+                navigator.clipboard.writeText(code).then(function() {
+                    var originalText = $(this).text();
+                    $(this).html('<i class="bi bi-check me-1"></i> Copied!');
+
+                    setTimeout(function() {
+                        $(this).html(originalText);
+                    }.bind(this), 2000);
+                }.bind(this));
+            });
+
+            // Make county code badge hoverable
+            $('.badge.bg-secondary').css({
+                'cursor': 'pointer',
+                'transition': 'all 0.2s ease'
+            }).hover(
+                function() {
+                    $(this).css('transform', 'scale(1.05)');
+                },
+                function() {
+                    $(this).css('transform', 'scale(1)');
+                }
+            );
+        });
+    </script>
+}

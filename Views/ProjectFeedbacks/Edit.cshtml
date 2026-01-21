@@ -1,0 +1,86 @@
+@model wards.Models.ProjectFeedback
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ProjectFeedback</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="FeedbackId" />
+            <div class="form-group">
+                <label asp-for="ProjectId" class="control-label"></label>
+                <select asp-for="ProjectId" class="form-control" asp-items="ViewBag.ProjectId"></select>
+                <span asp-validation-for="ProjectId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserEmail" class="control-label"></label>
+                <input asp-for="UserEmail" class="form-control" />
+                <span asp-validation-for="UserEmail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserPhone" class="control-label"></label>
+                <input asp-for="UserPhone" class="form-control" />
+                <span asp-validation-for="UserPhone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FeedbackText" class="control-label"></label>
+                <input asp-for="FeedbackText" class="form-control" />
+                <span asp-validation-for="FeedbackText" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ObservedStatus" class="control-label"></label>
+                <input asp-for="ObservedStatus" class="form-control" />
+                <span asp-validation-for="ObservedStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsComplete" /> @Html.DisplayNameFor(model => model.IsComplete)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="PercentageComplete" class="control-label"></label>
+                <input asp-for="PercentageComplete" class="form-control" />
+                <span asp-validation-for="PercentageComplete" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DateVisited" class="control-label"></label>
+                <input asp-for="DateVisited" class="form-control" />
+                <span asp-validation-for="DateVisited" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LocationDetails" class="control-label"></label>
+                <input asp-for="LocationDetails" class="form-control" />
+                <span asp-validation-for="LocationDetails" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubmissionDate" class="control-label"></label>
+                <input asp-for="SubmissionDate" class="form-control" />
+                <span asp-validation-for="SubmissionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsApproved" /> @Html.DisplayNameFor(model => model.IsApproved)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

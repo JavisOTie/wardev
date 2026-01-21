@@ -1,0 +1,518 @@
+@model IEnumerable<wards.Models.County>
+
+@{
+    ViewData["Title"] = "Counties Management";
+
+    // Calculate statistics safely
+    var totalCounties = Model?.Count() ?? 0;
+    var activeCounties = Model?.Count(c => c.IsActive) ?? 0;
+    var totalPopulation = Model?.Sum(c => c.Population ?? 0) ?? 0;
+    var distinctRegions = Model?.Select(c => c.Region)?.Distinct()?.Count() ?? 0;
+}
+
+<div class="container-fluid">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-4 mb-2" style="color: #1976d2;">
+                <i class="bi bi-building me-3"></i>Counties Management
+            </h1>
+            <p class="text-muted">Manage county information, view details, and perform administrative actions</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i>Add New County
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase text-muted">Total Counties</h6>
+                            <h3 class="mb-0">@totalCounties</h3>
+                        </div>
+                        <div class="icon-circle bg-primary">
+                            <i class="bi bi-building text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase text-muted">Active Counties</h6>
+                            <h3 class="mb-0">@activeCounties</h3>
+                        </div>
+                        <div class="icon-circle bg-success">
+                            <i class="bi bi-check-circle text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase text-muted">Total Population</h6>
+                            <h3 class="mb-0" id="totalPopulation">@FormatPopulation(totalPopulation)</h3>
+                        </div>
+                        <div class="icon-circle bg-info">
+                            <i class="bi bi-people text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-uppercase text-muted">Regions</h6>
+                            <h3 class="mb-0">@distinctRegions</h3>
+                        </div>
+                        <div class="icon-circle bg-warning">
+                            <i class="bi bi-geo-alt text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Table Card -->
+    <div class="card border-0 shadow-lg">
+        <div class="card-header bg-gradient-primary text-white py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-table me-2"></i>Counties List
+                </h5>
+                <div class="input-group" style="width: 300px;">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search counties...">
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="countiesTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">
+                                <a href="#" class="sortable-header text-decoration-none text-dark">
+                                    County Name <i class="bi bi-arrow-down-up ms-1"></i>
+                                </a>
+                            </th>
+                            <th>
+                                <a href="#" class="sortable-header text-decoration-none text-dark">
+                                    County Code <i class="bi bi-arrow-down-up ms-1"></i>
+                                </a>
+                            </th>
+                            <th>
+                                <a href="#" class="sortable-header text-decoration-none text-dark">
+                                    Region <i class="bi bi-arrow-down-up ms-1"></i>
+                                </a>
+                            </th>
+                            <th class="text-end">
+                                <a href="#" class="sortable-header text-decoration-none text-dark">
+                                    Population <i class="bi bi-arrow-down-up ms-1"></i>
+                                </a>
+                            </th>
+                            <th class="text-center">
+                                Status
+                            </th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr class="align-middle">
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="icon-circle-sm bg-primary-subtle me-3">
+                                                <i class="bi bi-building text-primary"></i>
+                                            </div>
+                                            <div>
+                                                <strong>@Html.DisplayFor(modelItem => item.CountyName)</strong>
+                                                <small class="text-muted d-block">ID: @item.CountyId</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary py-2 px-3">@Html.DisplayFor(modelItem => item.CountyCode)</span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 py-2 px-3">
+                                            @Html.DisplayFor(modelItem => item.Region)
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold">@FormatPopulation(item.Population)</span>
+                                            <small class="text-muted">residents</small>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success py-2 px-3">
+                                                <i class="bi bi-check-circle me-1"></i> Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger py-2 px-3">
+                                                <i class="bi bi-x-circle me-1"></i> Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="btn-group" role="group" aria-label="County Actions">
+                                            <a asp-action="Details" asp-route-id="@item.CountyId"
+                                               class="btn btn-outline-info btn-sm action-btn"
+                                               data-bs-toggle="tooltip"
+                                               title="View Details">
+                                                <i class="bi bi-eye me-1"></i>Details
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.CountyId"
+                                               class="btn btn-outline-warning btn-sm action-btn mx-2"
+                                               data-bs-toggle="tooltip"
+                                               title="Edit County">
+                                                <i class="bi bi-pencil-square me-1"></i>Edit
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.CountyId"
+                                               class="btn btn-outline-danger btn-sm action-btn"
+                                               data-bs-toggle="tooltip"
+                                               title="Delete County">
+                                                <i class="bi bi-trash me-1"></i>Delete
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-light py-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="text-muted">Showing <strong>@totalCounties</strong> counties</span>
+                </div>
+                @if (Model != null && Model.Any() && totalCounties > 10)
+                {
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State (if no data) -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5 my-5">
+            <div class="mb-4">
+                <i class="bi bi-building display-1 text-muted"></i>
+            </div>
+            <h3 class="text-muted">No Counties Found</h3>
+            <p class="text-muted mb-4">Get started by adding your first county</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle me-2"></i>Add First County
+            </a>
+        </div>
+    }
+</div>
+
+<style>
+    /* Custom Styles for Counties Index */
+    .stat-card {
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+        }
+
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+
+    .icon-circle-sm {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%) !important;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(25, 118, 210, 0.05);
+        transform: scale(1.005);
+        transition: all 0.2s ease;
+    }
+
+    .action-btn {
+        border-radius: 6px;
+        padding: 0.4rem 1rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+
+    .btn-outline-info:hover {
+        background-color: #17a2b8;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-warning:hover {
+        background-color: #ffc107;
+        color: #212529;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .badge {
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    .sortable-header {
+        transition: color 0.2s ease;
+    }
+
+        .sortable-header:hover {
+            color: #1976d2 !important;
+        }
+
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .card-header {
+        border-bottom: none;
+    }
+
+    .table th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        color: #6c757d;
+        border-top: none;
+    }
+
+    .table td {
+        border-top: 1px solid #f0f0f0;
+        vertical-align: middle;
+    }
+
+    .pagination .page-link {
+        border: none;
+        color: #6c757d;
+        margin: 0 3px;
+        border-radius: 6px;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #1976d2;
+        color: white;
+    }
+
+    .pagination .page-link:hover {
+        background-color: #f8f9fa;
+        color: #1976d2;
+    }
+
+    /* Search input focus */
+    #searchInput:focus {
+        box-shadow: 0 0 0 0.25rem rgba(25, 118, 210, 0.15);
+        border-color: #1976d2;
+    }
+
+    /* Responsive adjustments */
+    @@media (max-width: 768px) {
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            margin: 0 !important;
+        }
+
+        .card-header .input-group {
+            width: 100% !important;
+            margin-top: 1rem;
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Initialize tooltips
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+
+            // Search functionality
+            $('#searchInput').on('keyup', function () {
+                var value = $(this).val().toLowerCase();
+                $('#countiesTable tbody tr').filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+
+            // Sort functionality (basic)
+            $('.sortable-header').click(function (e) {
+                e.preventDefault();
+                var table = $(this).closest('table');
+                var rows = table.find('tbody tr').toArray();
+
+                if (rows.length === 0) return;
+
+                var index = $(this).index();
+                this.asc = !this.asc;
+
+                rows.sort(function(a, b) {
+                    var valA = $(a).find('td').eq(index).text().trim().toUpperCase();
+                    var valB = $(b).find('td').eq(index).text().trim().toUpperCase();
+
+                    // Check if values are numeric
+                    var numA = parseFloat(valA.replace(/,/g, ''));
+                    var numB = parseFloat(valB.replace(/,/g, ''));
+
+                    if (!isNaN(numA) && !isNaN(numB)) {
+                        return this.asc ? numA - numB : numB - numA;
+                    } else {
+                        return this.asc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+                    }
+                }.bind(this));
+
+                table.find('tbody').empty().append(rows);
+                updateSortIcons($(this));
+            });
+
+            function updateSortIcons(header) {
+                $('.sortable-header i').removeClass('bi-arrow-up bi-arrow-down');
+                $('.sortable-header i').addClass('bi-arrow-down-up');
+
+                var icon = header.find('i');
+                icon.removeClass('bi-arrow-down-up');
+                if (header[0].asc) {
+                    icon.addClass('bi-arrow-up');
+                } else {
+                    icon.addClass('bi-arrow-down');
+                }
+            }
+
+            // Row hover effect
+            $('#countiesTable tbody tr').hover(
+                function () {
+                    $(this).css('cursor', 'pointer');
+                },
+                function () {
+                    $(this).css('cursor', 'default');
+                }
+            );
+
+            // Click row to view details
+            $('#countiesTable tbody tr').click(function (e) {
+                // Don't trigger if clicking on buttons or links
+                if (!$(e.target).closest('.btn-group').length &&
+                    !$(e.target).is('a') &&
+                    !$(e.target).is('button')) {
+                    var detailsLink = $(this).find('.btn-outline-info');
+                    if (detailsLink.length) {
+                        window.location.href = detailsLink.attr('href');
+                    }
+                }
+            });
+
+            // Format population numbers with commas
+            function formatPopulationNumber(number) {
+                if (number === null || number === undefined) return '0';
+                return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+
+            // Apply formatting to population cells
+            $('#countiesTable tbody tr').each(function() {
+                var populationCell = $(this).find('.fw-bold');
+                var populationText = populationCell.text().trim();
+                var populationNum = parseFloat(populationText.replace(/,/g, ''));
+                if (!isNaN(populationNum)) {
+                    populationCell.text(formatPopulationNumber(populationNum));
+                }
+            });
+        });
+    </script>
+}
+
+@functions {
+    // Helper function to format population safely
+    public string FormatPopulation(int? population)
+    {
+        if (population.HasValue)
+        {
+            return population.Value.ToString("N0");
+        }
+        return "0";
+    }
+}

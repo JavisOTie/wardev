@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - wards</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/wards.styles.css" asp-append-version="true" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e3f2fd; /* Light blue background */
+            color: #ffffff; /* White text */
+            display: flex;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        /* Sidebar styling */
+        #sidebar-wrapper {
+            width: 280px;
+            min-width: 280px;
+            background: linear-gradient(180deg, #1976d2 0%, #0d47a1 100%); /* Blue gradient */
+            color: #fff;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 1000;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+            /* Collapsed sidebar state */
+            #sidebar-wrapper.sidebar-collapsed {
+                width: 70px;
+                min-width: 70px;
+            }
+
+                #sidebar-wrapper.sidebar-collapsed .sidebar-heading {
+                    font-size: 0;
+                    padding: 1.5rem 0.5rem;
+                    justify-content: center;
+                }
+
+                    #sidebar-wrapper.sidebar-collapsed .sidebar-heading i {
+                        margin-right: 0;
+                        font-size: 1.5rem;
+                    }
+
+                #sidebar-wrapper.sidebar-collapsed .nav-link span {
+                    display: none;
+                }
+
+                #sidebar-wrapper.sidebar-collapsed .nav-link i {
+                    margin-right: 0;
+                    font-size: 1.5rem;
+                }
+
+                #sidebar-wrapper.sidebar-collapsed .nav-link[data-bs-toggle="collapse"]::after {
+                    display: none;
+                }
+
+                #sidebar-wrapper.sidebar-collapsed .collapse {
+                    display: none !important;
+                }
+
+                #sidebar-wrapper.sidebar-collapsed .collapse-inner {
+                    display: none;
+                }
+
+        .sidebar-heading {
+            padding: 2.5rem 1.5rem 1rem; /* Increased top padding for spacing */
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            margin-top: 50px; /* Space for toggle button */
+        }
+
+            .sidebar-heading i {
+                margin-right: 15px; /* Increased spacing between icon and text */
+            }
+
+        .nav {
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .nav-link {
+            color: #ffffff !important; /* Pure white text for main menu items */
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+            font-weight: 500; /* Slightly bolder text */
+        }
+
+            .nav-link:hover {
+                color: #fff !important;
+                background-color: rgba(255, 255, 255, 0.25); /* Stronger hover effect */
+                transform: translateX(5px);
+            }
+
+            .nav-link.active {
+                color: #fff !important;
+                background-color: #ff9800; /* Orange active state */
+                box-shadow: 0 4px 6px rgba(255, 152, 0, 0.3);
+                font-weight: 600; /* Bolder active text */
+            }
+
+            .nav-link i {
+                font-size: 1.2rem;
+                margin-right: 15px; /* Increased spacing between icon and text */
+                width: 24px;
+                text-align: center;
+                transition: all 0.3s ease;
+            }
+
+            /* Dropdown toggle arrow */
+            .nav-link[data-bs-toggle="collapse"]::after {
+                content: '\f282';
+                font-family: 'bootstrap-icons';
+                margin-left: auto;
+                transition: transform 0.3s ease;
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.7); /* White arrow */
+            }
+
+            .nav-link[data-bs-toggle="collapse"][aria-expanded="true"]::after {
+                transform: rotate(180deg);
+                color: #ff9800; /* Orange when expanded */
+            }
+
+        /* Submenu styles */
+        .collapse-inner {
+            background-color: rgba(0, 0, 0, 0.25); /* Darker background for contrast */
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            margin-top: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+            .collapse-inner .nav-link {
+                padding: 0.65rem 1.5rem 0.65rem 3.5rem; /* Increased left padding */
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.9) !important; /* Brighter white for submenus */
+            }
+
+                .collapse-inner .nav-link:hover {
+                    background-color: rgba(255, 255, 255, 0.2);
+                    color: #fff !important;
+                    transform: translateX(5px);
+                }
+
+                .collapse-inner .nav-link i {
+                    font-size: 1rem;
+                    margin-right: 12px; /* Consistent spacing */
+                }
+
+        /* Main content area */
+        #page-content-wrapper {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            background-color: transparent;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+            #page-content-wrapper.content-expanded {
+                margin-left: 70px;
+            }
+
+        main {
+            background: rgba(255, 255, 255, 0.95); /* Semi-transparent white */
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            min-height: calc(100vh - 100px);
+            color: #333; /* Dark text for content */
+        }
+
+        /* Footer */
+        footer {
+            margin-left: 280px;
+            padding: 1.5rem 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-top: 1px solid rgba(221, 221, 221, 0.3);
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+            footer.content-expanded {
+                margin-left: 70px;
+            }
+
+            footer a {
+                color: #1976d2;
+                text-decoration: none;
+            }
+
+                footer a:hover {
+                    text-decoration: underline;
+                    color: #0d47a1;
+                }
+
+        /* Animation for dropdown */
+        .collapse {
+            transition: height 0.35s ease;
+        }
+
+        /* Ensure no overlap */
+        #sidebar-wrapper::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #sidebar-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        #sidebar-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+        }
+
+            #sidebar-wrapper::-webkit-scrollbar-thumb:hover {
+                background: rgba(255, 255, 255, 0.4);
+            }
+
+        /* Toggle button - Moved down for better spacing */
+        .sidebar-toggle {
+            position: fixed;
+            top: 25px; /* Moved down slightly */
+            left: 25px; /* Moved right slightly */
+            z-index: 1001;
+            background: #1976d2;
+            border: none;
+            color: white;
+            width: 45px; /* Slightly larger */
+            height: 45px; /* Slightly larger */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 1.3rem; /* Larger icon */
+        }
+
+            .sidebar-toggle:hover {
+                background: #1565c0;
+                transform: scale(1.1);
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            .sidebar-toggle i {
+                font-size: 1.3rem;
+                transition: transform 0.3s ease;
+            }
+
+        /* Content container styling */
+        .content-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+
+            .content-container h1,
+            .content-container h2,
+            .content-container h3,
+            .content-container h4,
+            .content-container h5,
+            .content-container h6 {
+                color: #1976d2;
+            }
+
+        /* Card styling */
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+        .card-header {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            border: none;
+            font-weight: 600;
+        }
+
+        .card-body {
+            color: #333;
+        }
+
+        /* Button styling */
+        .btn-primary {
+            background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                background: linear-gradient(135deg, #1565c0 0%, #0b3d91 100%);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(25, 118, 210, 0.3);
+            }
+
+        /* Table styling */
+        .table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+            .table thead th {
+                background: linear-gradient(135deg, #1976d2 0%, #0d47a1 100%);
+                color: white;
+                border: none;
+                font-weight: 600;
+            }
+
+            .table tbody tr:hover {
+                background-color: rgba(25, 118, 210, 0.05);
+            }
+
+        /* Additional spacing for better readability */
+        .nav-link span {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Subtle text shadow for better readability */
+        }
+
+        .sidebar-heading span {
+            font-size: 1.4rem;
+            letter-spacing: 0.5px; /* Slight letter spacing for elegance */
+        }
+    </style>
+</head>
+<body>
+    <!-- Toggle Button - Moved to top for proper spacing -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar-wrapper">
+        <div class="sidebar-heading">
+            <i class="bi bi-speedometer2"></i>
+            <span>wards Dashboard</span>
+        </div>
+
+        <ul class="nav flex-column">
+            <!-- Home -->
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-house-fill"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+
+            <!-- Privacy -->
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                    <i class="bi bi-shield-lock-fill"></i>
+                    <span>Privacy</span>
+                </a>
+            </li>
+
+            <!-- Sectors Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#sectorsMenu" role="button"
+                   aria-expanded="false" aria-controls="sectorsMenu">
+                    <i class="bi bi-diagram-3-fill"></i>
+                    <span>Sectors</span>
+                </a>
+                <div class="collapse" id="sectorsMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="Sectors" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Sectors</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Counties Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#countiesMenu" role="button"
+                   aria-expanded="false" aria-controls="countiesMenu">
+                    <i class="bi bi-building"></i>
+                    <span>Counties</span>
+                </a>
+                <div class="collapse" id="countiesMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="Counties" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Counties</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Wards Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#wardsMenu" role="button"
+                   aria-expanded="false" aria-controls="wardsMenu">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <span>Wards</span>
+                </a>
+                <div class="collapse" id="wardsMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="Wards" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Wards</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Projects Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#projectsMenu" role="button"
+                   aria-expanded="false" aria-controls="projectsMenu">
+                    <i class="bi bi-kanban-fill"></i>
+                    <span>Projects</span>
+                </a>
+                <div class="collapse" id="projectsMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="Projects" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Projects</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Feedbacks Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#feedbacksMenu" role="button"
+                   aria-expanded="false" aria-controls="feedbacksMenu">
+                    <i class="bi bi-chat-dots-fill"></i>
+                    <span>Feedbacks</span>
+                </a>
+                <div class="collapse" id="feedbacksMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="ProjectFeedbacks" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Feedbacks</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+
+            <!-- Documents Menu -->
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="collapse" href="#documentsMenu" role="button"
+                   aria-expanded="false" aria-controls="documentsMenu">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                    <span>Documents</span>
+                </a>
+                <div class="collapse" id="documentsMenu">
+                    <div class="collapse-inner">
+                        <a class="nav-link" asp-controller="ProjectDocuments" asp-action="Index">
+                            <i class="bi bi-list-ul"></i>
+                            <span>All Documents</span>
+                        </a>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - wards - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Initialize all dropdowns
+            $('.collapse').on('show.bs.collapse', function () {
+                // Close other open dropdowns in the same sidebar
+                $(this).closest('.nav').find('.collapse.show').not(this).collapse('hide');
+            });
+
+            // Add active class to current menu item
+            var currentPath = window.location.pathname.toLowerCase();
+            $('.nav-link').each(function() {
+                var linkPath = $(this).attr('href').toLowerCase();
+                if (linkPath && currentPath.includes(linkPath.replace('~', '').split('/')[0])) {
+                    $(this).addClass('active');
+                    $(this).closest('.collapse').collapse('show');
+                }
+            });
+
+            // Sidebar toggle functionality
+            $('#sidebarToggle').click(function() {
+                $('#sidebar-wrapper').toggleClass('sidebar-collapsed');
+                $('#page-content-wrapper').toggleClass('content-expanded');
+                $('footer').toggleClass('content-expanded');
+
+                // Change toggle button icon
+                var icon = $(this).find('i');
+                if ($('#sidebar-wrapper').hasClass('sidebar-collapsed')) {
+                    icon.removeClass('bi-list').addClass('bi-chevron-right');
+                } else {
+                    icon.removeClass('bi-chevron-right').addClass('bi-list');
+                }
+            });
+
+            // Save sidebar state in localStorage
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                $('#sidebar-wrapper').addClass('sidebar-collapsed');
+                $('#page-content-wrapper').addClass('content-expanded');
+                $('footer').addClass('content-expanded');
+                $('#sidebarToggle i').removeClass('bi-list').addClass('bi-chevron-right');
+            }
+
+            // Update localStorage when sidebar is toggled
+            $('#sidebarToggle').on('click', function() {
+                var isCollapsed = $('#sidebar-wrapper').hasClass('sidebar-collapsed');
+                localStorage.setItem('sidebarCollapsed', isCollapsed);
+            });
+
+            // Auto-close dropdowns when sidebar is collapsed
+            $('#sidebar-wrapper').on('transitionend', function() {
+                if ($(this).hasClass('sidebar-collapsed')) {
+                    $('.collapse.show').collapse('hide');
+                }
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
